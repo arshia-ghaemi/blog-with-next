@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
@@ -11,6 +10,17 @@ const nextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    dangerouslyAllowLocalIP: true, // only dev
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "5000",
+        pathname: "/uploads/**",
+      },
+    ],
   },
 };
 
